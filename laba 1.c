@@ -31,7 +31,7 @@ typedef struct {
 typedef struct {
     int width;
     int height;
-    float *data; // RGB, [0..1]
+    float *data;
 } Image;
 
 static float clamp(float v) {
@@ -81,7 +81,7 @@ Image *bmp_load(const char *path) {
         return NULL;
     }
 
-    // ПРОВЕРКА СИГНАТУРЫ И ФОРМАТА
+
     if (fh.bfType != 0x4D42 || ih.biBitCount != 24 || ih.biCompression != 0) {
         fprintf(stderr, "Invalid BMP format. Only 24-bit uncompressed BMP supported\n");
         fclose(f);
@@ -191,7 +191,7 @@ int bmp_save(const char *path, const Image *img) {
     return 1;
 }
 
-/* ===== ФИЛЬТРЫ ===== */
+
 
 void filter_grayscale(Image *img) {
     for (int i = 0; i < img->width * img->height; i++) {
@@ -339,7 +339,7 @@ void filter_blur(Image *img, float sigma) {
     free(k);
 }
 
-/* ===== ОСНОВНАЯ ПРОГРАММА ===== */
+
 
 void help(void) {
     printf("Использование:\n");
